@@ -4,7 +4,7 @@
 
 BriefReady is an evidence-linked AI workspace for reviewing client project requirements before development begins. It helps freelancers, developers, designers, and small teams identify what is **Confirmed**, what is **Unclear**, and what is **Missing**—without silently converting assumptions into confirmed requirements.
 
-Built by **CodePluse Duo** (Anurag Pandey & Nidhi Chauhan) for Round 2 of the We Code Coders Hackathon.
+Built by **CodePluse Duo** (Anurag Pandey) for Round 2 of the We Code Coders Hackathon.
 
 ---
 
@@ -21,7 +21,7 @@ Built by **CodePluse Duo** (Anurag Pandey & Nidhi Chauhan) for Round 2 of the We
 ## Architecture
 
 - **Frontend:** React, TypeScript, Vite, Tailwind CSS, Lucide React
-- **Backend:** Python, FastAPI, Pydantic, Groq API (`llama-3.3-70b-versatile` configurable via `GROQ_MODEL`)
+- **Backend:** Python, FastAPI, Pydantic, Groq API (`openai/gpt-oss-120b` configurable via `GROQ_MODEL`)
 - **Deployment:** Vercel (frontend) + Render (backend)
 
 ---
@@ -70,7 +70,7 @@ npm run build
 ### Backend (`backend/.env`)
 
 - `GROQ_API_KEY` — Required Groq API key (kept strictly on the backend).
-- `GROQ_MODEL` — Groq model name (default: `llama-3.3-70b-versatile`).
+- `GROQ_MODEL` — Groq model name (default: `openai/gpt-oss-120b`).
 - `ALLOWED_ORIGINS` — Comma-separated CORS origins (e.g. `https://your-app.vercel.app`).
 - `MAX_INPUT_LENGTH` — Maximum client request length in characters (default: `8000`).
 - `AI_TIMEOUT_SECONDS` — Groq API timeout in seconds (default: `30`).
