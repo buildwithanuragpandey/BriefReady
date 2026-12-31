@@ -108,14 +108,36 @@ export function Workspace({
               Home
             </button>
             <span className="text-zinc-300">/</span>
-            <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded-md bg-teal-700 text-white flex items-center justify-center font-semibold text-xs">
-                BR
+                        <div className="flex items-center gap-2.5 group select-none">
+              <div className="relative w-9 h-9 rounded-xl bg-gradient-to-br from-teal-600 via-teal-700 to-emerald-800 text-white flex items-center justify-center shadow-md shadow-teal-700/25 ring-1 ring-teal-400/40 transition-all duration-300 group-hover:scale-105 group-hover:-rotate-3">
+                <svg
+                  className="w-4.5 h-4.5 text-white"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <path d="m9 15 2 2 4-4" />
+                </svg>
+                <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-white animate-pulse" />
               </div>
-              <span className="font-semibold text-sm text-zinc-900">
-                BriefReady Workspace
-              </span>
+              <div className="flex flex-col">
+                <span className="font-extrabold text-base tracking-tight text-zinc-900 leading-tight">
+                  Brief<span className="text-teal-700">Ready</span>{" "}
+                  <span className="font-semibold text-zinc-500 text-xs">
+                    Workspace
+                  </span>
+                </span>
+                <span className="text-[10px] font-medium text-zinc-500 tracking-wide">
+                  AI Scope &amp; Brief Guardrail
+                </span>
+              </div>
             </div>
+
           </div>
 
           <button
