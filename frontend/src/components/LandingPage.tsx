@@ -20,26 +20,52 @@ export function LandingPage({
   return (
     <div className="min-h-screen flex flex-col bg-[#FAFAF9] text-[#18181B]">
       {/* Header */}
-      <header className="border-b border-zinc-200 bg-white/90 backdrop-blur-sm sticky top-0 z-20">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-teal-700 text-white flex items-center justify-center font-semibold text-sm">
-              BR
+            {/* Header */}
+      <header className="border-b border-zinc-200/80 bg-white/85 backdrop-blur-md sticky top-0 z-20 transition-all">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-18 flex items-center justify-between">
+          <div className="flex items-center gap-3 group cursor-pointer select-none">
+            <div className="relative w-10 h-10 rounded-xl bg-gradient-to-br from-teal-600 via-teal-700 to-emerald-800 text-white flex items-center justify-center shadow-md shadow-teal-700/25 ring-1 ring-teal-400/40 transition-all duration-300 group-hover:scale-105 group-hover:-rotate-3 group-hover:shadow-lg group-hover:shadow-teal-600/35">
+              {/* Custom Document + Checkmark SVG Logo */}
+              <svg
+                className="w-5 h-5 text-white transition-transform duration-300 group-hover:scale-110"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <path d="m9 15 2 2 4-4" />
+              </svg>
+              <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-white animate-pulse" />
             </div>
-            <span className="font-semibold text-base tracking-tight text-zinc-900">
-              BriefReady
-            </span>
+            <div className="flex flex-col">
+              <div className="flex items-center gap-1.5">
+                <span className="font-extrabold text-xl tracking-tight text-zinc-900">
+                  Brief<span className="text-teal-700">Ready</span>
+                </span>
+              </div>
+              <span className="text-[11px] font-medium text-zinc-500 tracking-wide -mt-0.5">
+                AI Scope &amp; Brief Guardrail
+              </span>
+            </div>
           </div>
+
           <button
             type="button"
             onClick={onStartAnalyzing}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-teal-700 text-white text-sm font-medium hover:bg-teal-800 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 cursor-pointer"
+            className="group relative inline-flex items-center gap-2 px-4.5 py-2.5 rounded-xl bg-gradient-to-r from-teal-700 to-teal-600 text-white text-sm font-semibold shadow-sm hover:from-teal-800 hover:to-teal-700 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_-4px_rgba(13,148,136,0.45)] active:translate-y-0 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 cursor-pointer"
           >
-            Open Workspace
-            <ArrowRight className="w-4 h-4" />
+            <span>Open Workspace</span>
+            <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
           </button>
         </div>
       </header>
+
+       
+
 
       <main className="flex-1">
         {/* Hero */}
@@ -201,14 +227,15 @@ export function LandingPage({
                 Never silently convert an assumption into a confirmed requirement.
               </p>
             </div>
-            <button
+                       <button
               type="button"
               onClick={onStartAnalyzing}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-teal-700 text-white text-sm font-semibold hover:bg-teal-800 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 cursor-pointer shrink-0"
+              className="group inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-gradient-to-r from-teal-700 to-teal-600 text-white text-sm font-semibold shadow-sm hover:from-teal-800 hover:to-teal-700 hover:-translate-y-0.5 hover:shadow-[0_10px_25px_-6px_rgba(13,148,136,0.45)] active:translate-y-0 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 cursor-pointer shrink-0"
             >
-              Start analyzing
-              <ArrowRight className="w-4 h-4" />
+              <span>Start analyzing</span>
+              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
             </button>
+
           </div>
         </section>
       </main>
