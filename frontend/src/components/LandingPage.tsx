@@ -43,10 +43,11 @@ export function LandingPage({
 
       <main className="flex-1">
         {/* Hero */}
+                {/* Hero */}
         <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-14 sm:pt-24 sm:pb-20">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-medium mb-6">
-              <ShieldCheck className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-medium mb-6 hover:bg-teal-100/80 transition-colors">
+              <ShieldCheck className="w-3.5 h-3.5 animate-pulse" />
               Evidence-linked requirement review
             </div>
             <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-zinc-900 leading-[1.15]">
@@ -60,24 +61,24 @@ export function LandingPage({
               <button
                 type="button"
                 onClick={onStartAnalyzing}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-teal-700 text-white text-sm font-semibold hover:bg-teal-800 transition-colors shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 cursor-pointer"
+                className="group inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-teal-700 text-white text-sm font-semibold hover:bg-teal-800 hover:-translate-y-0.5 hover:shadow-[0_10px_25px_-6px_rgba(13,148,136,0.45)] active:translate-y-0 transition-all duration-200 shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 cursor-pointer"
               >
                 Start analyzing
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
               </button>
               <button
                 type="button"
                 onClick={onTryExample}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white border border-zinc-300 text-zinc-800 text-sm font-semibold hover:bg-zinc-50 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-500 cursor-pointer"
+                className="group inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white border border-zinc-300 text-zinc-800 text-sm font-semibold hover:bg-zinc-50 hover:border-teal-400 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-500 cursor-pointer"
               >
-                <Sparkles className="w-4 h-4 text-teal-700" />
+                <Sparkles className="w-4 h-4 text-teal-700 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" />
                 Try an example
               </button>
             </div>
           </div>
 
           {/* Product Preview */}
-          <div className="mt-14 rounded-xl border border-zinc-200 bg-white shadow-sm overflow-hidden">
+          <div className="mt-14 rounded-xl border border-zinc-200 bg-white shadow-sm hover:border-teal-300/80 hover:shadow-[0_14px_35px_-10px_rgba(13,148,136,0.18)] transition-all duration-300 overflow-hidden">
             <div className="border-b border-zinc-200 bg-zinc-50/80 px-4 py-3 flex items-center justify-between">
               <div className="flex items-center gap-2 text-xs font-medium text-zinc-500">
                 <FileText className="w-4 h-4 text-teal-700" />
@@ -88,9 +89,9 @@ export function LandingPage({
               </span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-zinc-200">
-              <div className="p-5">
+              <div className="group p-5 hover:bg-emerald-50/40 transition-colors duration-200">
                 <div className="flex items-center gap-2 text-emerald-700 text-xs font-semibold uppercase tracking-wider mb-3">
-                  <CheckCircle2 className="w-4 h-4" />
+                  <CheckCircle2 className="w-4 h-4 transition-transform duration-200 group-hover:scale-110" />
                   Confirmed
                 </div>
                 <p className="font-medium text-sm text-zinc-900">
@@ -99,14 +100,14 @@ export function LandingPage({
                 <p className="mt-1 text-xs text-zinc-600">
                   Explicitly requested to work well on mobile devices.
                 </p>
-                <blockquote className="mt-3 pl-3 border-l-2 border-emerald-400 text-xs text-zinc-700 italic bg-emerald-50/50 py-1.5 pr-2 rounded-r">
+                <blockquote className="mt-3 pl-3 border-l-2 border-emerald-400 text-xs text-zinc-700 italic bg-emerald-50/50 py-1.5 pr-2 rounded-r transition-transform duration-200 group-hover:translate-x-1">
                   “It should be mobile-friendly”
                 </blockquote>
               </div>
 
-              <div className="p-5">
+              <div className="group p-5 hover:bg-amber-50/40 transition-colors duration-200">
                 <div className="flex items-center gap-2 text-amber-700 text-xs font-semibold uppercase tracking-wider mb-3">
-                  <AlertTriangle className="w-4 h-4" />
+                  <AlertTriangle className="w-4 h-4 transition-transform duration-200 group-hover:scale-110" />
                   Unclear
                 </div>
                 <p className="font-medium text-sm text-zinc-900">
@@ -115,14 +116,14 @@ export function LandingPage({
                 <p className="mt-1 text-xs text-zinc-600">
                   Subjective timeline without a target launch date.
                 </p>
-                <blockquote className="mt-3 pl-3 border-l-2 border-amber-400 text-xs text-zinc-700 italic bg-amber-50/50 py-1.5 pr-2 rounded-r">
+                <blockquote className="mt-3 pl-3 border-l-2 border-amber-400 text-xs text-zinc-700 italic bg-amber-50/50 py-1.5 pr-2 rounded-r transition-transform duration-200 group-hover:translate-x-1">
                   “and be completed quickly.”
                 </blockquote>
               </div>
 
-              <div className="p-5">
+              <div className="group p-5 hover:bg-rose-50/40 transition-colors duration-200">
                 <div className="flex items-center gap-2 text-rose-700 text-xs font-semibold uppercase tracking-wider mb-3">
-                  <HelpCircle className="w-4 h-4" />
+                  <HelpCircle className="w-4 h-4 transition-transform duration-200 group-hover:scale-110" />
                   Missing
                 </div>
                 <p className="font-medium text-sm text-zinc-900">
@@ -131,13 +132,16 @@ export function LandingPage({
                 <p className="mt-1 text-xs text-zinc-600">
                   No page list, copywriting responsibility, or budget stated.
                 </p>
-                <p className="mt-3 text-xs text-zinc-500">
+                <p className="mt-3 text-xs text-zinc-500 transition-colors duration-200 group-hover:text-rose-700">
                   Clarification question generated automatically.
                 </p>
               </div>
             </div>
           </div>
         </section>
+        
+
+         
 
         {/* How it works */}
         <section className="border-t border-zinc-200 bg-white py-16">
@@ -162,15 +166,15 @@ export function LandingPage({
                   title: "Edit and share the final brief",
                   desc: "Refine clarification questions, deliverables, and the project brief, then copy and send.",
                 },
-              ].map((item) => (
+                            ].map((item) => (
                 <div
                   key={item.step}
-                  className="p-6 rounded-xl border border-zinc-200 bg-[#FAFAF9]"
+                  className="group relative p-6 rounded-xl border border-zinc-200 bg-[#FAFAF9] transition-all duration-300 hover:-translate-y-1.5 hover:bg-white hover:border-teal-400 hover:shadow-[0_12px_30px_-8px_rgba(13,148,136,0.22)] cursor-default"
                 >
-                  <div className="w-7 h-7 rounded-full bg-teal-700 text-white text-xs font-semibold flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-full bg-teal-700 text-white text-xs font-semibold flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:bg-teal-600 group-hover:shadow-[0_0_16px_rgba(13,148,136,0.5)]">
                     {item.step}
                   </div>
-                  <h3 className="mt-4 font-semibold text-base text-zinc-900">
+                  <h3 className="mt-4 font-semibold text-base text-zinc-900 transition-colors duration-200 group-hover:text-teal-800">
                     {item.title}
                   </h3>
                   <p className="mt-2 text-sm text-zinc-600 leading-relaxed">
@@ -178,6 +182,10 @@ export function LandingPage({
                   </p>
                 </div>
               ))}
+
+
+
+              
             </div>
           </div>
         </section>
