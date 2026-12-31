@@ -49,6 +49,7 @@ class AnalyzeResponse(BaseModel):
     confirmed_requirements: list[RequirementItem] = Field(default_factory=list)
     unclear_requirements: list[RequirementItem] = Field(default_factory=list)
     missing_information: list[RequirementItem] = Field(default_factory=list)
+    needs_review_requirements: list[RequirementItem] = Field(default_factory=list)
     clarification_questions: list[ClarificationQuestion] = Field(default_factory=list)
     deliverables: list[DeliverableItem] = Field(default_factory=list)
     generated_brief: GeneratedBrief

@@ -89,11 +89,14 @@ def test_verify_analysis_response_flags_unverified_quotes():
     )
 
     verified = verify_analysis_response(resp, source)
+    assert len(verified.confirmed_requirements) == 1
     assert verified.confirmed_requirements[0].verification_status == "verified"
     assert verified.confirmed_requirements[0].status == "confirmed"
 
-    assert verified.confirmed_requirements[1].verification_status == "unverified"
-    assert verified.confirmed_requirements[1].status == "needs_review"
+    assert len(verified.needs_review_requirements) == 1
+    assert verified.needs_review_requirements[0].id == "conf-2"
+    assert verified.needs_review_requirements[0].verification_status == "unverified"
+    assert verified.needs_review_requirements[0].status == "needs_review"
     assert len(verified.verification_warnings) == 1
 
     assert verified.unclear_requirements[0].verification_status == "verified"

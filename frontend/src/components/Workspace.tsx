@@ -85,11 +85,14 @@ export function Workspace({
     setActiveTab("overview");
   };
 
+  const needsReviewRequirements = result?.needs_review_requirements ?? [];
+
   const allRequirements = result
     ? [
         ...result.confirmed_requirements,
         ...result.unclear_requirements,
         ...result.missing_information,
+        ...needsReviewRequirements,
       ]
     : [];
 
@@ -360,7 +363,7 @@ export function Workspace({
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     <div className="rounded-xl border border-emerald-200 bg-emerald-50/40 p-4">
                       <p className="text-xs font-medium text-emerald-800">
                         Confirmed
@@ -385,12 +388,21 @@ export function Workspace({
                         {result.missing_information.length}
                       </p>
                     </div>
+                    <div className="rounded-xl border border-orange-200 bg-orange-50/40 p-4">
+                      <p className="text-xs font-medium text-orange-800">
+                        Needs Review
+                      </p>
+                      <p className="mt-1 text-2xl font-bold text-orange-900">
+                        {needsReviewRequirements.length}
+                      </p>
+                    </div>
                   </div>
 
                   <p className="text-xs text-zinc-500">
-                    Note: Source verification confirms that quoted wording
-                    appears in the original request. Always review the AI
-                    interpretation before committing to scope.
+                    Note: Source verification only confirms that quoted wording
+                    appears in the original request—it does not guarantee
+                    semantic correctness. Always review AI-generated
+                    interpretations before finalizing project scope.
                   </p>
                 </div>
               )}

@@ -117,7 +117,7 @@ def analyze_client_request(client_request: str) -> AnalyzeResponse:
             "AI service is not configured. Missing GROQ_API_KEY on the server."
         )
 
-    model_name = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile").strip()
+    model_name = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b").strip()
     timeout_seconds = float(os.getenv("AI_TIMEOUT_SECONDS", "30"))
 
     client = Groq(api_key=api_key, timeout=timeout_seconds)

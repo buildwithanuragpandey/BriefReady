@@ -110,7 +110,7 @@ export function BriefTab({
       {/* Actions bar */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs text-zinc-600">
-          Edit any section directly before copying or exporting.
+          AI-generated summary—review and edit any section before finalizing project scope.
         </p>
         <div className="flex items-center gap-2">
           <button

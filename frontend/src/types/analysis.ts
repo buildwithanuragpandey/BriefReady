@@ -47,6 +47,7 @@ export interface AnalyzeResponse {
   confirmed_requirements: RequirementItem[];
   unclear_requirements: RequirementItem[];
   missing_information: RequirementItem[];
+  needs_review_requirements?: RequirementItem[];
   clarification_questions: ClarificationQuestion[];
   deliverables: DeliverableItem[];
   generated_brief: GeneratedBrief;
