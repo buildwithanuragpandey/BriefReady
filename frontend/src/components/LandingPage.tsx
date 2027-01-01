@@ -1,3 +1,8 @@
+import { useState } from "react";
+
+
+
+
 import {
   ArrowRight,
   CheckCircle2,
@@ -16,7 +21,10 @@ interface LandingPageProps {
 export function LandingPage({
   onStartAnalyzing,
   onTryExample,
-}: LandingPageProps) {
+}: LandingPageProps) 
+{
+  const [previewMode, setPreviewMode] = useState<"output" | "raw">("output");
+
   return (
     <div className="min-h-screen flex flex-col bg-[#FAFAF9] text-[#18181B]">
       {/* Header */}
@@ -105,15 +113,61 @@ export function LandingPage({
 
           {/* Product Preview */}
           <div className="mt-14 rounded-xl border border-zinc-200 bg-white shadow-sm hover:border-teal-300/80 hover:shadow-[0_14px_35px_-10px_rgba(13,148,136,0.18)] transition-all duration-300 overflow-hidden">
-            <div className="border-b border-zinc-200 bg-zinc-50/80 px-4 py-3 flex items-center justify-between">
-              <div className="flex items-center gap-2 text-xs font-medium text-zinc-500">
+                       <div className="border-b border-zinc-200 bg-zinc-50/80 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-xs font-medium text-zinc-600">
                 <FileText className="w-4 h-4 text-teal-700" />
-                <span>Sample Analysis Preview</span>
+                <span>Interactive Sample Review</span>
               </div>
-              <span className="text-xs text-zinc-400">
-                Every finding traced to source text
-              </span>
+              <div className="inline-flex rounded-lg border border-zinc-200 bg-zinc-100 p-0.5">
+                <button
+                  type="button"
+                  onClick={() => setPreviewMode("raw")}
+                  className={`px-2.5 py-1 rounded-md text-xs font-medium transition-all cursor-pointer ${
+                    previewMode === "raw"
+                      ? "bg-white text-zinc-900 shadow-2xs"
+                      : "text-zinc-600 hover:text-zinc-900"
+                  }`}
+                >
+                  1. Raw Client Message
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPreviewMode("output")}
+                  className={`px-2.5 py-1 rounded-md text-xs font-medium transition-all cursor-pointer ${
+                    previewMode === "output"
+                      ? "bg-teal-700 text-white shadow-2xs"
+                      : "text-zinc-600 hover:text-zinc-900"
+                  }`}
+                >
+                  2. BriefReady Output
+                </button>
+              </div>
             </div>
+
+            {previewMode === "raw" ? (
+              <div className="p-6 sm:p-8 bg-zinc-50/40">
+                <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-2">
+                  Incoming Client Email / Chat
+                </p>
+                <blockquote className="p-4 rounded-lg bg-white border border-zinc-200 text-sm sm:text-base text-zinc-800 italic shadow-2xs">
+                  “Build a modern website for my business. It should be
+                  mobile-friendly, look professional and be completed quickly.”
+                </blockquote>
+                <div className="mt-3 flex items-center justify-between text-xs">
+                  <span className="text-zinc-500">
+                    29 words — looks simple, but hides 5+ critical scope gaps.
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setPreviewMode("output")}
+                    className="font-semibold text-teal-700 hover:text-teal-800 underline cursor-pointer"
+                  >
+                    See BriefReady breakdown →
+                  </button>
+                </div>
+              </div>
+            ) : (
+
             <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-zinc-200">
               <div className="group p-5 hover:bg-emerald-50/40 transition-colors duration-200">
                 <div className="flex items-center gap-2 text-emerald-700 text-xs font-semibold uppercase tracking-wider mb-3">
@@ -163,6 +217,7 @@ export function LandingPage({
                 </p>
               </div>
             </div>
+             )}
           </div>
         </section>
         
@@ -215,6 +270,74 @@ export function LandingPage({
             </div>
           </div>
         </section>
+
+
+
+
+                      {/* Why Use BriefReady */}
+        <section className="border-t border-zinc-200 bg-[#FAFAF9] py-14">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6">
+            <h2 className="text-lg sm:text-xl font-semibold text-zinc-900 tracking-tight mb-6">
+              Why use BriefReady?
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div className="p-6 rounded-xl border border-teal-200/80 bg-white hover:border-teal-400 transition-colors">
+                <span className="text-xs font-bold uppercase tracking-wider text-teal-800">
+                  Zero Silent Assumptions
+                </span>
+                <p className="mt-2 text-sm text-zinc-700 leading-relaxed">
+                  Every confirmed requirement is verified against exact client
+                  wording, while missing tech stacks, pages, and timelines stay
+                  clearly marked as{" "}
+                  <strong className="text-teal-900">To be confirmed</strong>.
+                </p>
+              </div>
+              <div className="p-6 rounded-xl border border-teal-200/80 bg-teal-50/40 hover:border-teal-400 transition-colors">
+                <span className="text-xs font-bold uppercase tracking-wider text-teal-800">
+                  Faster Client Alignment
+                </span>
+                <p className="mt-2 text-sm text-zinc-800 leading-relaxed">
+                  Turns messy emails and chats into prioritized clarification
+                  questions and an editable brief—cutting down scope creep and
+                  unpaid rework before coding starts.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+
+                {/* Generic AI vs BriefReady Comparison */}
+        {/* <section className="border-t border-zinc-200 bg-[#FAFAF9] py-14">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6">
+            <h2 className="text-lg sm:text-xl font-semibold text-zinc-900 tracking-tight mb-6">
+              Why not just use a general AI chat?
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div className="p-6 rounded-xl border border-rose-200/80 bg-rose-50/30">
+                <span className="text-xs font-bold uppercase tracking-wider text-rose-700">
+                  Generic AI Assistants
+                </span>
+                <p className="mt-2 text-sm text-zinc-700 leading-relaxed">
+                  Silently invents tech stacks, page counts, and timelines that
+                  the client never agreed to—causing costly rework later.
+                </p>
+              </div>
+              <div className="p-6 rounded-xl border border-teal-200/80 bg-teal-50/40 hover:border-teal-400 transition-colors">
+                <span className="text-xs font-bold uppercase tracking-wider text-teal-800">
+                  BriefReady Guardrail
+                </span>
+                <p className="mt-2 text-sm text-zinc-800 leading-relaxed">
+                  Verifies every confirmed item against exact source quotes and
+                  marks every missing decision as{" "}
+                  <strong className="text-teal-900">To be confirmed</strong>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section> */}
+
 
         {/* Final CTA */}
         <section className="border-t border-zinc-200 py-16">
